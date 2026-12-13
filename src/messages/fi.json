@@ -563,6 +563,46 @@
       "images": {
         "door": "Venepajan päädyn oviaukko auki – suojan sisään pääsee työskentelemään"
       }
+    },
+    "laboratorio": {
+      "eyebrow": "Referenssi · Teollisuuskelmutus",
+      "title": "Sairaalan laboratorio, Hillerød",
+      "lead": "Työmaa myöhästyi, ja iso laboratorio piti suojata pölyltä ja kolhuilta. Valmistimme kaikille 71 laitteelle omat kutistehupat jo etukäteen, ajoimme ne Tanskaan ja asensimme ne paikan päällä – vuorokauden etuajassa.",
+      "heroAlt": "Kutistehupuilla suojattuja laitteita sairaalan laboratoriossa Hillerødissä",
+      "highlight": {
+        "value": "71",
+        "text": "laitetta suojattu Tanskassa – jopa vuorokauden etuajassa"
+      },
+      "challenge": {
+        "kicker": "Lähtötilanne",
+        "title": "Työmaa myöhästyi – laitteet piti suojata",
+        "body": "Hillerødissä Tanskassa sairaalan laboratorion työmaa myöhästyi. Jotta laboratorion laitteet säilyisivät kunnossa siihen asti, kun työt valmistuvat, meitä pyydettiin suojaamaan koko iso laboratorio pölyltä ja kolhuilta."
+      },
+      "solution": {
+        "kicker": "Ratkaisu",
+        "title": "Jokaiselle laitteelle oma huppu valmiiksi",
+        "body1": "Työ suunniteltiin huolella etukäteen. Kaikille 71 laitteelle valmistettiin valmiiksi omat kutistehupat, ja laboratorion linjastoille tehtiin omat suojansa.",
+        "body2": "Kun suojat olivat valmiina jo lähtiessä, paikan päällä keskityttiin asennukseen. Siksi iso kohde saatiin suojattua nopeasti ja hallitusti."
+      },
+      "result": {
+        "kicker": "Lopputulos",
+        "title": "Valmista vuorokautta etuajassa",
+        "body": "Koska työ oli suunniteltu hyvin, saimme sen valmiiksi vuorokautta ennen sovittua aikaa ja pääsimme takaisin Suomeen."
+      },
+      "gallery": {
+        "title": "Kuvia kohteesta",
+        "beforeAlt": "Ennen: kutistehupat asetettuina laboratoriolaitteiden päälle ennen kutistusta",
+        "afterAlt": "Jälkeen: hupat kutistettuina tiiviisti laboratoriolaitteiden ympärille",
+        "overviewAlt": "Kutistehupuilla suojattuja laitteita ja tarvikelaatikoita laboratoriossa Hillerødissä",
+        "closeupAlt": "Lähikuva kutistekalvolla suojatuista laboratorion linjastoista"
+      },
+      "cta": {
+        "title": "Onko teillä kohde, joka pitää suojata?",
+        "body": "Työmaan ajaksi, varastoon tai kuljetukseen – kerro kohteesta ja aikataulusta, niin lasketaan tarjous.",
+        "button": "Pyydä tarjous",
+        "secondary": "Lue lisää teollisuuskelmutuksesta"
+      },
+      "linkText": "Referenssi: sairaalan laboratorio Tanskassa"
     }
   },
 

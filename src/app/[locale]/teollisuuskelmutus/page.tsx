@@ -72,6 +72,14 @@ export default async function TeollisuuskelmutusPage({
               <span className="font-medium text-white">{t("transport.exampleLabel")}</span>{" "}
               {t("transport.example")}
             </p>
+            <p className={textClass}>
+              <Link
+                href="/tyomme#laboratorio"
+                className="font-medium text-[#f08a00] underline-offset-4 hover:underline"
+              >
+                {tAll("tyomme.laboratorio.linkText")} →
+              </Link>
+            </p>
           </div>
 
           <div>

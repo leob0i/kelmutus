@@ -572,6 +572,46 @@
       "images": {
         "door": "Open door in the end wall of the boat repair shelter, giving access to work inside"
       }
+    },
+    "laboratorio": {
+      "eyebrow": "Case study · Industrial shrink wrapping",
+      "title": "Hospital laboratory, Hillerød",
+      "lead": "The construction site was delayed, and a large laboratory had to be protected from dust and knocks. We made custom shrink hoods for all 71 instruments in advance, drove them to Denmark and fitted them on site – a full day ahead of schedule.",
+      "heroAlt": "Instruments protected with shrink hoods in a hospital laboratory in Hillerød",
+      "highlight": {
+        "value": "71",
+        "text": "instruments protected in Denmark – a full day ahead of schedule"
+      },
+      "challenge": {
+        "kicker": "The situation",
+        "title": "A delayed site – the instruments needed protection",
+        "body": "In Hillerød, Denmark, the construction of a hospital laboratory was running late. To keep the laboratory instruments in good condition until the work was finished, we were asked to protect the entire large laboratory from dust and knocks."
+      },
+      "solution": {
+        "kicker": "The solution",
+        "title": "A ready-made hood for every instrument",
+        "body1": "The job was carefully planned in advance. Custom shrink hoods were made for all 71 instruments, and the laboratory lines got their own covers.",
+        "body2": "With the covers ready before we left, the time on site went into fitting them. That is how a large site was protected quickly and in a controlled way."
+      },
+      "result": {
+        "kicker": "The result",
+        "title": "Finished a day ahead of schedule",
+        "body": "Because the job was well planned, we finished it a day before the agreed deadline and headed back to Finland."
+      },
+      "gallery": {
+        "title": "Photos from the site",
+        "beforeAlt": "Before: shrink hoods placed over the laboratory instruments before shrinking",
+        "afterAlt": "After: the hoods shrunk tight around the laboratory instruments",
+        "overviewAlt": "Instruments protected with shrink hoods and boxes of supplies in the laboratory in Hillerød",
+        "closeupAlt": "Close-up of laboratory lines protected with shrink film"
+      },
+      "cta": {
+        "title": "Do you have something that needs protecting?",
+        "body": "During construction, in storage or for transport – tell us about the item and your schedule, and we'll calculate a quote.",
+        "button": "Request a quote",
+        "secondary": "More about industrial shrink wrapping"
+      },
+      "linkText": "Case study: hospital laboratory in Denmark"
     }
   },
 
