@@ -181,6 +181,105 @@
       "body": "These cable reels also made it safely and well protected all the way to France. We make custom-sized covers for many different purposes – ask us for more!",
       "imageAlt": "Large cable reels protected with white shrink wrap in a factory hall"
     },
+    "heroBadges": [
+      "Made to measure",
+      "Delivery in 2–3 weeks",
+      "On-site installation across Europe"
+    ],
+    "heroSecondary": "See applications",
+    "uses": {
+      "kicker": "Applications",
+      "title": "A shrink wrap cover for almost anything",
+      "lead": "Shrink wrap covers are not just for boats. We make custom-sized shrink wrap bags and hoods for anything that needs protection from dust, moisture, dirt or knocks – on site, in storage or in transit.",
+      "items": [
+        {
+          "title": "Boats",
+          "body": "For winter storage and transport, made to the boat model or measurements – from small outboard boats to large motor yachts.",
+          "alt": "Boat protected with a shrink wrap cover on a trailer in a hall"
+        },
+        {
+          "title": "Indoor spaces and equipment",
+          "body": "Equipment, furniture and spaces protected from dust and knocks during renovation or construction – for example in hospitals, shops, offices and production facilities.",
+          "alt": "Equipment and supplies protected with shrink hoods indoors"
+        },
+        {
+          "title": "Transport and export",
+          "body": "Machines, equipment and supplies stay dry and clean on the road, at sea and while waiting in port.",
+          "alt": "Load protected with shrink film on a truck trailer"
+        },
+        {
+          "title": "Industry and machinery",
+          "body": "Machines, cable reels, steel structures and other large items protected for storage, export and outdoor storage.",
+          "alt": "Worker installing shrink film over a large cable reel"
+        },
+        {
+          "title": "Buildings and modules",
+          "body": "Relocatable small cabins, building modules and construction sites wrapped in shrink film for relocation, temporary storage or construction.",
+          "alt": "Small cabin being protected with shrink film for relocation"
+        },
+        {
+          "title": "Boat sheds and shelters",
+          "body": "A shed or shelter built from shrink film, where maintenance and repair work can be done in any weather.",
+          "alt": "Boat shed built from shrink film in a storage yard"
+        }
+      ],
+      "moreTitle": "We also protect, for example",
+      "more": [
+        "site equipment and furniture",
+        "rooms and surfaces during renovation",
+        "machines and work machines",
+        "cars and vehicles",
+        "building materials on site",
+        "goods stored outdoors",
+        "pallets and packed shipments"
+      ]
+    },
+    "custom": {
+      "kicker": "Made to measure",
+      "title": "Every shrink wrap cover is made to the object's measurements",
+      "lead": "You can order a custom-made shrink wrap cover for any purpose. Because the cover is pre-sized, it is easy to put over the object and shrink into place – installation is quick and the finish is clean.",
+      "steps": [
+        {
+          "title": "Send measurements",
+          "body": "Tell us the dimensions, model or drawings, or send photos. If needed, we work out the measurements together with you."
+        },
+        {
+          "title": "We make the cover",
+          "body": "The shrink wrap cover is made to the object's measurements – with a door opening, zipper, vents and inspection window if needed."
+        },
+        {
+          "title": "Delivery in 2–3 weeks",
+          "body": "We deliver the finished cover anywhere in Finland and, if needed, elsewhere in Europe."
+        },
+        {
+          "title": "Fit and shrink",
+          "body": "The cover is placed over the object and heat-shrunk tight. You can install it yourself, or we come on site."
+        }
+      ],
+      "example": {
+        "label": "Our work",
+        "body": "Boats, industry, transport and indoor protection – see photos of completed projects.",
+        "link": "See our work",
+        "imageAlt": "Equipment protected with shrink hoods in a hospital laboratory in Hillerød"
+      }
+    },
+    "openings": {
+      "kicker": "Doors and zippers",
+      "title": "Get inside even during storage",
+      "body1": "A door opening or a zippered opening can be made in the side of a shrink wrap cover. When a large boat stays in a shrink wrap cover for a long time, a zippered opening lets you get inside for maintenance and other work.",
+      "body2": "The same solutions work for boat sheds and shelters made of shrink film: they can have zippered door openings or door openings without a zipper.",
+      "optionsTitle": "Accessories",
+      "options": [
+        "Zippered door opening",
+        "Door opening without zipper",
+        "Ventilation vents",
+        "Inspection window",
+        "Marking tapes"
+      ],
+      "imageAlt": "Boat shed made of shrink film with a door opening at the end",
+      "link": "Read more about boat sheds and winter shelters"
+    },
+    "priceTitle": "Example price",
     "faq": {
       "title": "Frequently asked questions about shrink wrap covers",
       "items": [
@@ -227,6 +326,14 @@
           "text": "full comparison",
           "href": "/kutistepussi-vai-pressu"
         }
+      },
+      {
+        "q": "Can a shrink wrap cover have a door opening or a zipper?",
+        "a": "Yes. A door opening or a zippered opening can be made in the side of a shrink wrap cover. For a large boat stored for a long time, a zippered opening is a good idea so you can get inside for maintenance. Boat sheds and shelters can also have zippered door openings or door openings without a zipper."
+      },
+      {
+        "q": "Can I order a custom shrink wrap cover for something other than a boat?",
+        "a": "Yes. We make custom-sized shrink wrap covers and hoods for any purpose, for example laboratory and site equipment, machines and supplies in transit, cable reels and relocatable small cabins. In Hillerød, Denmark, we made shrink hoods in advance for 71 devices in a hospital laboratory."
       }
       ]
     },

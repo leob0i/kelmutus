@@ -26,6 +26,32 @@ export async function generateMetadata({
 
 // Kahden sarakkeen kuva max-w-6xl-säiliössä (px-6, gap-10): sarake on enintään 532 px
 const halfColumnSizes = "(min-width: 1152px) 532px, (min-width: 768px) 50vw, 100vw";
+// Kolmen sarakkeen kortti max-w-6xl-säiliössä
+const thirdColumnSizes = "(min-width: 1152px) 360px, (min-width: 768px) 33vw, 100vw";
+
+const accent = "#f08a00";
+const kickerClass = "text-xs font-semibold uppercase tracking-[0.25em] text-[#f08a00] md:text-sm";
+
+// Käyttökohteiden kuvat samassa järjestyksessä kuin tekstit (kutistepussit.uses.items)
+const useImages: { src: string; position?: string }[] = [
+  { src: "/gallery/axopar28.jpg" },
+  { src: "/gallery/labratoriokelmutus.jpeg" },
+  { src: "/gallery/rekka.kelmussa.jpg" },
+  { src: "/gallery/kela.kutistumassa.jpeg", position: "object-[50%_30%]" },
+  { src: "/gallery/pikkutalon.kesken.jpg", position: "object-[50%_35%]" },
+  { src: "/gallery/venevaja.jpeg" },
+];
+
+// Katso töitämme -kortin pikkukuvat. altKey viittaa koko käännöstiedostoon: check:seo vaatii
+// jokaiselle kuvalle alt-tekstin, joten käytetään samoja tekstejä kuin Työmme-sivulla.
+const workThumbs = [
+  { src: "/gallery/isovene.jpg", altKey: "tyomme.gallery.isovene" },
+  { src: "/gallery/kela.kutistumassa.jpeg", altKey: "tyomme.gallery.kelaKutistumassa" },
+  { src: "/gallery/labratoriokelmutus.jpeg", altKey: "kutistepussit.custom.example.imageAlt" },
+];
+
+type UseItem = { title: string; body: string; alt: string };
+type Step = { title: string; body: string };
 
 export default async function KutistepussitPage({
   params,
@@ -39,6 +65,12 @@ export default async function KutistepussitPage({
   const tAll = await getTranslations({ locale });
 
   const faqItems = t.raw("faq.items") as FaqItem[];
+  const heroBadges = t.raw("heroBadges") as string[];
+  const uses = t.raw("uses.items") as UseItem[];
+  const moreUses = t.raw("uses.more") as string[];
+  const steps = t.raw("custom.steps") as Step[];
+  const options = t.raw("openings.options") as string[];
+  const whyItems = t.raw("why.items") as string[];
 
   return (
     <>
@@ -55,9 +87,8 @@ export default async function KutistepussitPage({
       ))}
 
       <main className="bg-white text-black">
-        {/* HERO */}
-        <section className="relative min-h-[72vh] md:min-h-[78vh] overflow-hidden">
-          {/* Hero taustakuva */}
+        {/* ============ HERO ============ */}
+        <section className="relative isolate flex min-h-[78vh] overflow-hidden bg-slate-950 md:min-h-[86vh]">
           <Image
             src="/saxdor.jpg"
             alt={t("hero.imageAlt")}
@@ -65,90 +96,252 @@ export default async function KutistepussitPage({
             preload
             fetchPriority="high"
             sizes="100vw"
-            className="object-cover"
+            className="-z-10 object-cover"
           />
+          <div className="absolute inset-0 -z-10 bg-slate-950/40" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/80 via-slate-950/30 to-transparent" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/40" />
 
-          {/* Tumma/vaalea overlay kuten kuvassa */}
-          <div className="absolute inset-0 bg-black/35" />
-
-          {/* Hero content */}
-          <div className="relative z-10 mx-auto flex min-h-[72vh] md:min-h-[78vh] max-w-6xl flex-col items-start justify-center px-6 pt-28 md:pt-24">
-            <h1 className="font-serif text-4xl leading-tight text-white md:text-6xl">
+          <div className="mx-auto flex w-full max-w-6xl flex-col justify-end px-6 pb-16 pt-32 md:justify-center md:pb-20 md:pt-28">
+            <h1 className="max-w-3xl font-serif text-[length:clamp(44px,8vw,96px)] leading-[0.95] tracking-tight text-white drop-shadow-lg">
               {t("hero.title")}
             </h1>
-
-            <p className="mt-4 max-w-2xl font-serif text-lg text-white/90 md:text-2xl">
+            <span aria-hidden className="mt-7 block h-1 w-20 rounded-full bg-[#f08a00]" />
+            <p className="mt-6 max-w-2xl font-serif text-lg text-white/90 drop-shadow md:text-2xl">
               {t("hero.subtitle")}
             </p>
 
-            <a
-              href="#yhteys"
-              className="mt-8 inline-flex items-center justify-center rounded-full bg-orange-500 px-8 py-3 text-base font-medium text-white shadow-md transition hover:bg-orange-600"
-            >
-              {t("hero.cta")}
-            </a>
+            <ul className="mt-8 flex flex-wrap gap-2 md:gap-3">
+              {heroBadges.map((badge) => (
+                <li
+                  key={badge}
+                  className="rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-white backdrop-blur"
+                >
+                  {badge}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <a
+                href="#yhteys"
+                className="inline-flex items-center justify-center rounded-full bg-orange-500 px-8 py-3 text-base font-medium text-white shadow-md transition hover:bg-orange-600"
+              >
+                {t("hero.cta")}
+              </a>
+              <a
+                href="#kayttokohteet"
+                className="inline-flex items-center justify-center rounded-full border border-white/30 px-8 py-3 text-base font-medium text-white transition hover:bg-white/10"
+              >
+                {t("heroSecondary")}
+              </a>
+            </div>
           </div>
         </section>
 
-        {/* CONTENT */}
-        <section className="mx-auto max-w-6xl px-6 py-14">
-          {/* Yläosa: vasen tekstit + oikea kuva */}
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:items-start">
-            {/* Vasen */}
+        {/* ============ MITÄ KUTISTEPUSSIT OVAT + MIKSI ============ */}
+        <section className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:items-center md:gap-16">
             <div>
-              <h2 className="font-serif text-4xl md:text-5xl">
-                {t("whatAre.title")}
-              </h2>
-
-              <p className="mt-6 max-w-xl font-serif text-lg leading-relaxed text-black/90">
+              <h2 className="font-serif text-4xl leading-tight md:text-5xl">{t("whatAre.title")}</h2>
+              <p className="mt-6 max-w-xl font-serif text-lg leading-relaxed text-black/85">
                 {t("whatAre.body")}
               </p>
-
-              {/* MOBIILISSA kuva heti tämän tekstin jälkeen */}
-              <div className="mt-8 md:hidden">
-                <div className="relative w-full overflow-hidden bg-gray-200">
-                  <Image
-                    src="/gallery/isovene.sivu.jpg"
-                    alt={t("diagramAlt")}
-                    width={2048}
-                    height={1152}
-                    sizes="100vw"
-                    className="h-auto w-full object-contain"
-                  />
-                </div>
-              </div>
-
-              <h2 className="mt-10 font-serif text-4xl md:text-5xl">
-                {t("why.title")}
-              </h2>
-
-              <ul className="mt-6 max-w-xl list-disc space-y-2 pl-6 font-serif text-lg text-black/90">
-                <li>{t("why.items.0")}</li>
-                <li>{t("why.items.1")}</li>
-                <li>{t("why.items.2")}</li>
-                <li>{t("why.items.3")}</li>
-                <li>{t("why.items.4")}</li>
-              </ul>
             </div>
 
-            {/* Oikea kuva (kaavio) – vain desktop/tablet */}
-            <div className="hidden md:block md:pt-8">
-              <div className="relative w-full overflow-hidden bg-gray-200">
-                <Image
-                  src="/gallery/isovene.sivu.jpg"
-                  alt={t("diagramAlt")}
-                  width={2048}
-                  height={1152}
-                  sizes={halfColumnSizes}
-                  className="h-auto w-full object-contain"
-                />
-              </div>
+            <div className="relative overflow-hidden rounded-3xl bg-gray-200 shadow-xl ring-1 ring-black/5">
+              <Image
+                src="/gallery/isovene.sivu.jpg"
+                alt={t("diagramAlt")}
+                width={2048}
+                height={1152}
+                sizes={halfColumnSizes}
+                className="h-auto w-full object-cover"
+              />
             </div>
           </div>
 
-          {/* Alaosa: vasen kuva + oikea teksti */}
-          <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-2 md:items-center">
-            <div className="relative hidden w-full overflow-hidden bg-gray-200 md:block">
+          <div className="mt-20 md:mt-24">
+            <h2 className="font-serif text-4xl leading-tight md:text-5xl">{t("why.title")}</h2>
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {whyItems.map((item, i) => {
+                const [head, ...rest] = item.split(":");
+                return (
+                  <li
+                    key={item}
+                    className="rounded-2xl border border-black/10 bg-gray-50 p-6 transition hover:border-[#f08a00]/40 hover:bg-white hover:shadow-md"
+                  >
+                    <span aria-hidden className="font-serif text-3xl leading-none text-[#f08a00]">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    {/* Teksti on sama kuin ennen, vain otsikko-osa (ennen kaksoispistettä) korostetaan */}
+                    <p className="mt-4 font-serif text-lg leading-relaxed text-black/85">
+                      {rest.length ? (
+                        <>
+                          <strong className="font-semibold text-black">{head}:</strong>
+                          {rest.join(":")}
+                        </>
+                      ) : (
+                        item
+                      )}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+
+        {/* ============ KÄYTTÖKOHTEET ============ */}
+        <section id="kayttokohteet" className="scroll-mt-24 bg-slate-950 text-white">
+          <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+            <div className="max-w-3xl">
+              <p className={kickerClass}>{t("uses.kicker")}</p>
+              <h2 className="mt-4 font-serif text-4xl leading-tight md:text-6xl">{t("uses.title")}</h2>
+              <p className="mt-6 text-lg leading-relaxed text-white/80 md:text-xl">{t("uses.lead")}</p>
+            </div>
+
+            <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {uses.map((item, i) => (
+                <li
+                  key={item.title}
+                  className="group overflow-hidden rounded-2xl bg-white/[0.04] ring-1 ring-white/10 transition hover:ring-[#f08a00]/50"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                    <Image
+                      src={useImages[i].src}
+                      alt={item.alt}
+                      fill
+                      sizes={thirdColumnSizes}
+                      className={`object-cover ${useImages[i].position ?? ""} transition-transform duration-700 ease-out group-hover:scale-105`}
+                    />
+                  </div>
+                  <div className="p-5">
+                    <h3 className="font-serif text-xl">{item.title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-white/75">{item.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-14 border-t border-white/10 pt-10">
+              <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-white/60">
+                {t("uses.moreTitle")}
+              </h3>
+              <ul className="mt-5 flex flex-wrap gap-2 md:gap-3">
+                {moreUses.map((u) => (
+                  <li key={u} className="rounded-full border border-white/15 px-4 py-2 text-sm text-white/85">
+                    {u}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* ============ MITTATILAUSTYÖ ============ */}
+        <section className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+          <div className="grid gap-12 md:grid-cols-2 md:items-center md:gap-16">
+            <div>
+              <p className={kickerClass}>{t("custom.kicker")}</p>
+              <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">{t("custom.title")}</h2>
+              <p className="mt-6 font-serif text-lg leading-relaxed text-black/85">{t("custom.lead")}</p>
+            </div>
+            <div className="relative overflow-hidden rounded-3xl bg-gray-100 ring-1 ring-black/5">
+              <Image
+                src="/gallery/mitat.jpg"
+                alt={tAll("images.mitat")}
+                width={1278}
+                height={1045}
+                sizes={halfColumnSizes}
+                className="h-auto w-full object-cover"
+              />
+            </div>
+          </div>
+
+          <ol className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((step, i) => (
+              <li key={step.title} className="relative border-t-2 border-black/10 pt-6">
+                <span
+                  aria-hidden
+                  className="absolute -top-[2px] left-0 h-[2px] w-12"
+                  style={{ backgroundColor: accent }}
+                />
+                <span aria-hidden className="font-serif text-5xl leading-none text-[#f08a00]">
+                  {i + 1}
+                </span>
+                <h3 className="mt-4 font-serif text-2xl">{step.title}</h3>
+                <p className="mt-3 text-base leading-relaxed text-black/75">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+
+          {/* Katso töitämme -kortti */}
+          <div className="mt-16 flex flex-col gap-6 rounded-2xl bg-slate-950 p-5 text-white sm:flex-row sm:items-center md:p-6">
+            <div className="flex shrink-0 gap-2">
+              {workThumbs.map(({ src, altKey }) => (
+                <div key={src} className="relative h-20 w-20 overflow-hidden rounded-xl bg-slate-800 md:h-24 md:w-24">
+                  <Image src={src} alt={tAll(altKey)} fill sizes="96px" className="object-cover" />
+                </div>
+              ))}
+            </div>
+            <div className="flex-1">
+              <p className={kickerClass}>{t("custom.example.label")}</p>
+              <p className="mt-2 text-base leading-relaxed text-white/85">{t("custom.example.body")}</p>
+            </div>
+            <Link
+              href="/tyomme"
+              className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-[#f08a00] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#e27f00]"
+            >
+              {t("custom.example.link")} →
+            </Link>
+          </div>
+        </section>
+
+        {/* ============ OVIAUKOT JA VETOKETJUT ============ */}
+        <section className="bg-gray-50">
+          <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-2 md:items-center md:gap-16 md:py-28">
+            <div className="relative overflow-hidden rounded-3xl bg-gray-200 shadow-xl ring-1 ring-black/5 md:order-2">
+              <Image
+                src="/gallery/venevaja.oviauki.jpeg"
+                alt={t("openings.imageAlt")}
+                width={2048}
+                height={922}
+                sizes={halfColumnSizes}
+                className="h-auto w-full object-cover"
+              />
+            </div>
+            <div className="md:order-1">
+              <p className={kickerClass}>{t("openings.kicker")}</p>
+              <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">{t("openings.title")}</h2>
+              <p className="mt-6 font-serif text-lg leading-relaxed text-black/85">{t("openings.body1")}</p>
+              <p className="mt-4 font-serif text-lg leading-relaxed text-black/85">{t("openings.body2")}</p>
+
+              <h3 className="mt-8 text-sm font-semibold uppercase tracking-[0.2em] text-black/55">
+                {t("openings.optionsTitle")}
+              </h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {options.map((o) => (
+                  <li key={o} className="rounded-full bg-white px-4 py-2 text-sm font-medium text-black ring-1 ring-black/10">
+                    {o}
+                  </li>
+                ))}
+              </ul>
+
+              <Link
+                href="/veneen-talvikatos"
+                className="mt-8 inline-flex items-center gap-2 font-semibold text-black underline decoration-[#f08a00] decoration-2 underline-offset-4 hover:text-[#f08a00]"
+              >
+                {t("openings.link")} →
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ============ FIKSU RATKAISU + ESIMERKKIHINTA ============ */}
+        <section className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:items-center md:gap-16">
+            <div className="relative overflow-hidden rounded-3xl bg-gray-200 shadow-xl ring-1 ring-black/5">
               <Image
                 src="/gallery/targa23.1.jpg"
                 alt="Targa 23.1"
@@ -160,68 +353,43 @@ export default async function KutistepussitPage({
             </div>
 
             <div>
-              <h2 className="font-serif text-4xl md:text-5xl">
-                {t("durable.title")}
-              </h2>
-
-              <p className="mt-6 max-w-xl font-serif text-lg leading-relaxed text-black/90">
+              <h2 className="font-serif text-4xl leading-tight md:text-5xl">{t("durable.title")}</h2>
+              <p className="mt-6 max-w-xl font-serif text-lg leading-relaxed text-black/85">
                 {t("durable.body")}
               </p>
 
-              {/* MOBIILISSA kuva tähän väliin */}
-              <div className="mt-8 md:hidden">
-                <div className="relative w-full overflow-hidden bg-gray-200">
-                  <Image
-                    src="/gallery/targa23.1.jpg"
-                    alt="Targa 23.1"
-                    width={1200}
-                    height={630}
-                    sizes="100vw"
-                    className="h-auto w-full object-cover"
-                  />
-                </div>
+              <div className="mt-8 inline-flex items-baseline gap-4 rounded-2xl border border-black/10 bg-gray-50 px-6 py-4">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-black/55">
+                  {t("priceTitle")}
+                </span>
+                <span className="font-serif text-lg text-black/85">
+                  {t("priceExamplePrefix")} Targa 23.1{" "}
+                  <strong className="font-serif text-2xl font-semibold text-black">351 €</strong>
+                </span>
               </div>
 
-              <p className="mt-8 font-serif text-lg text-black/90">
-                <span className="block mt-2">
-                  {t("priceExamplePrefix")}{" "}
-                  <span className="whitespace-pre">Targa 23.1       351 €</span>
-                </span>
-              </p>
-            </div>
-          </div>
-
-          {/* UUSI INFO (sama leveys kuin kuva+teksti -alue, EI koko sivun levyinen) */}
-          <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2">
-            <div className="md:col-span-2">
-              <p className="mt-3 font-serif text-lg leading-relaxed text-black/90 max-w-none">
-                {t("askBiggerBoats")}
-              </p>
+              <p className="mt-6 font-serif text-lg leading-relaxed text-black/85">{t("askBiggerBoats")}</p>
             </div>
           </div>
         </section>
 
-        {/* Kaapelikelat: vasen teksti + oikea kuva (mobiilissa kuva tekstin jälkeen) */}
-        <section className="mx-auto max-w-6xl px-6 pb-14">
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:items-center">
-            <div>
-              <h2 className="font-serif text-4xl md:text-5xl">
-                {t("cableReels.title")}
-              </h2>
-
-              <p className="mt-6 max-w-xl font-serif text-lg leading-relaxed text-black/90">
+        {/* ============ KAAPELIKELAT ============ */}
+        <section className="mx-auto max-w-6xl px-6 pb-20 md:pb-28">
+          <div className="grid grid-cols-1 gap-12 overflow-hidden rounded-3xl bg-gray-50 ring-1 ring-black/5 md:grid-cols-2 md:items-center md:gap-0">
+            <div className="p-8 md:p-12">
+              <h2 className="font-serif text-4xl leading-tight md:text-5xl">{t("cableReels.title")}</h2>
+              <p className="mt-6 max-w-xl font-serif text-lg leading-relaxed text-black/85">
                 {t("cableReels.body")}
               </p>
             </div>
 
-            <div className="relative w-full overflow-hidden bg-gray-200">
+            <div className="relative h-full min-h-[260px] w-full bg-gray-200">
               <Image
                 src="/gallery/kelmutus.kelmut1.jpeg"
                 alt={t("cableReels.imageAlt")}
-                width={1920}
-                height={1080}
+                fill
                 sizes={halfColumnSizes}
-                className="h-auto w-full object-cover"
+                className="object-cover"
               />
             </div>
           </div>

@@ -6,10 +6,10 @@ import {localizedAlternates} from "@/lib/seo";
 // Päivitä päivämäärä, kun sivun sisältöä muutetaan – sama arvo menee molemmille kieliversioille.
 const routes = [
   {href: "/", lastModified: "2026-11-14"},
-  {href: "/kutistepussit", lastModified: "2026-11-14"},
+  {href: "/kutistepussit", lastModified: "2026-12-16"},
   {href: "/veneenhuollot", lastModified: "2026-11-13"},
   {href: "/palvelut", lastModified: "2026-11-14"},
-  {href: "/tyomme", lastModified: "2026-12-14"},
+  {href: "/tyomme", lastModified: "2026-12-16"},
   {href: "/meista", lastModified: "2026-11-13"},
   {href: "/talvisailytys", lastModified: "2026-11-13"},
   {href: "/kutistepussi-vai-pressu", lastModified: "2026-11-14"},

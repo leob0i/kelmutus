@@ -155,14 +155,15 @@ function Comparison({
 }: {
   before: { src: string; alt: string };
   after: { src: string; alt: string };
-  labels: { before: string; after: string };
+  // Ilman labelsia kuviin ei tule Ennen/Jälkeen-tekstejä
+  labels?: { before: string; after: string };
   aspect: string;
   sizes: string;
   stackOnMobile?: boolean;
 }) {
   const halves = [
-    { ...before, label: labels.before, pill: "bg-black/60" },
-    { ...after, label: labels.after, pill: "bg-[#f08a00]" },
+    { ...before, label: labels?.before, pill: "bg-black/60" },
+    { ...after, label: labels?.after, pill: "bg-[#f08a00]" },
   ];
 
   return (
@@ -180,11 +181,13 @@ function Comparison({
             sizes={sizes}
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
-          <span
-            className={`pointer-events-none absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur md:left-5 md:top-5 md:px-4 md:py-1.5 md:text-sm ${h.pill}`}
-          >
-            {h.label}
-          </span>
+          {h.label ? (
+            <span
+              className={`pointer-events-none absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur md:left-5 md:top-5 md:px-4 md:py-1.5 md:text-sm ${h.pill}`}
+            >
+              {h.label}
+            </span>
+          ) : null}
         </div>
       ))}
 
@@ -345,13 +348,12 @@ export default async function TyommePage({
             </div>
           </div>
 
-          {/* Hupat paikoillaan → kutistettu */}
+          {/* Hupat paikoillaan → kutistettu (ilman Ennen/Jälkeen-tekstejä) */}
           <div className="mt-16 md:mt-24">
             <Comparison
               stackOnMobile
               aspect="aspect-[4/3]"
               sizes="(min-width: 1152px) 560px, (min-width: 768px) 50vw, 100vw"
-              labels={labels}
               before={{ src: lab.before, alt: t("laboratorio.gallery.beforeAlt") }}
               after={{ src: lab.after, alt: t("laboratorio.gallery.afterAlt") }}
             />
