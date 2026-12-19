@@ -9,6 +9,7 @@ import {routing} from "@/i18n/routing";
 import {host, siteName} from "@/lib/seo";
 import {SiteHeader} from "@/components/SiteHeader";
 import {SiteFooter} from "@/components/SiteFooter";
+import {FloatingWhatsApp} from "@/components/FloatingWhatsApp";
 import {OrganizationJsonLd} from "@/components/OrganizationJsonLd";
 
 export async function generateMetadata({
@@ -51,6 +52,7 @@ export default async function LocaleLayout({
   // Selaimeen vain client-komponenttien käännökset (SiteHeader: nav, ContactForm: contactForm);
   // palvelinkomponentit kääntävät tekstinsä palvelimella. Pienentää HTML:ää ja hydraatiota.
   const {nav, contactForm} = await getMessages();
+  const tNav = await getTranslations({locale, namespace: "nav"});
 
   return (
     <html lang={locale}>
@@ -60,6 +62,7 @@ export default async function LocaleLayout({
           <SiteHeader />
           {children}
           <SiteFooter />
+          <FloatingWhatsApp label={tNav("whatsappAria")} />
         </NextIntlClientProvider>
       </body>
     </html>

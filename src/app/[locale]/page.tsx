@@ -124,7 +124,7 @@ export default async function HomePage({
 
             {/* Näkyvä teksti ja napit: ankkuroitu tilanvaraajien alareunan alapuolelle (heron alatäytteeseen)
                 ja kasvavat ylöspäin, joten napitkaan eivät venytä heroa */}
-            <div className="absolute -bottom-8 left-0 w-full sm:-bottom-6 lg:w-[56rem]">
+            <div className="absolute -bottom-8 left-0 w-full sm:-bottom-6 lg:w-[56rem] lg:translate-y-12">
               {/* Kuvaava H1 pienenä yläotsikkona (kuten Meistä-sivulla); iso otsikko on iskulause */}
               <h1 className="mb-3 text-xs uppercase tracking-[0.22em] text-white/90 drop-shadow-[0_2px_2px_rgba(0,0,0,0.75)] md:text-sm">
                 {t("hero.h1")}
@@ -160,6 +160,32 @@ export default async function HomePage({
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Lyhyt esittely heron jälkeen: kertoo hakukoneille ja tekoälyhauille, mitä yritys tekee */}
+      <section className="border-b border-black/10 bg-white">
+        <div className="mx-auto max-w-4xl px-6 py-14 text-center md:py-20">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#f08a00] md:text-sm">
+            {t("intro.kicker")}
+          </p>
+          <h2 className="mt-4 font-serif text-[32px] leading-tight text-black md:text-[44px]">
+            {t("intro.title")}
+          </h2>
+          <span aria-hidden className="mx-auto mt-6 block h-1 w-16 rounded-full bg-[#f08a00]" />
+          <p className="mx-auto mt-6 max-w-2xl font-serif text-lg leading-relaxed text-black/80 md:text-xl">
+            {t("intro.body")}
+          </p>
+          <ul className="mt-8 flex flex-wrap justify-center gap-2 md:gap-3">
+            {(t.raw("intro.points") as string[]).map((point) => (
+              <li
+                key={point}
+                className="rounded-full border border-black/10 bg-gray-50 px-4 py-1.5 text-sm font-medium text-black/80"
+              >
+                {point}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

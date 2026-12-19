@@ -20,6 +20,7 @@ const routes = [
 ];
 const faqRoutes = new Set([
   "/kutistepussit", "/veneenhuollot", "/talvisailytys", "/kutistepussi-vai-pressu", "/veneen-talvikatos",
+  "/teollisuuskelmutus",
 ]);
 const AREA_COUNT = 13;
 // Sivut, joille pääsee navbarista (työpöytä + mobiilivalikko); Palvelut-listassa huollot,

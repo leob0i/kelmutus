@@ -13,7 +13,9 @@
     "home": "Etusivu",
     "homeAria": "Kelmutus etusivu",
     "openMenu": "Avaa valikko",
-    "closeMenu": "Sulje valikko"
+    "closeMenu": "Sulje valikko",
+    "whatsappAria": "Lähetä viesti WhatsAppissa",
+    "menuTitle": "Valikko"
   },
   "footer": {
     "companyName": "ShrinkPro Finland Oy",
@@ -140,6 +142,15 @@
       "messagePlaceholder": "Kuvaile kohdetta (vene/teollisuuskohde, mikä?), mitat, aikataulu ja mahdolliset lisätoiveet.",
       "consent": "Lähettämällä lomakkeen hyväksyt, että otamme sinuun yhteyttä.",
       "submit": "Lähetä tarjouspyyntö"
+    },
+    "intro": {
+      "kicker": "Kutistepussit ja kelmutus",
+      "title": "Suojaamme paljon muutakin kuin veneitä",
+      "body": "Valmistamme kutistepusseja ja kutistehuppuja mittojen mukaan mihin tahansa kohteeseen ja kelmutamme tarvittaessa paikan päällä. Veneiden lisäksi suojaamme koneita, laitteita, kuljetuksia, rakennuksia ja kokonaisia tiloja sateelta, pölyltä ja kolhuilta.",
+      "points": [
+        "Turku–Kokkola ja pääkaupunkiseutu",
+        "Myös muualle Eurooppaan"
+      ]
     }
   },
   "kutistepussit": {
@@ -170,17 +181,13 @@
     },
     "durable": {
       "title": "Fiksu ratkaisu",
-      "body": "Tarjoamme korkealaatuisia ja kestäviä kelmuja. Palvelumme avulla voit suojata arvokasta tavaraasi säältä ja kuljetuksen aiheuttamilta vaurioilta. Luotettavat ja nopeat toimitukset takaavat korkean asiakastyytyväisyyden."
+      "body": "Tarjoamme korkealaatuisia ja kestäviä kelmuja. Palvelumme avulla voit suojata arvokasta tavaraasi säältä ja kuljetuksen aiheuttamilta vaurioilta. Luotettavat ja nopeat toimitukset takaavat korkean asiakastyytyväisyyden.",
+      "imageAlt": "Vene suojattuna tiiviillä valkoisella kutistepussilla talvisäilytyksessä rannalla"
     },
     "priceExamplePrefix": "esim.",
     "askBiggerBoats": "Kysy myös isommista veneistä ja useamman veneen kimppahinnoista!",
     "winterStorageAria": "Avaa veneen talvisäilytyksen ohjeet",
     "winterStorageBtn": "Ohjeet veneen talvisäilytykseen",
-    "cableReels": {
-      "title": "Kaapelikeloja Ranskaan",
-      "body": "Nämäkin kaapelikelat lähtivät turvallisesti ja hyvin suojattuna Ranskaan saakka. Valmistamme kelmuja eri tarkoituksiin mittojen mukaan, kysy lisää!",
-      "imageAlt": "Valkoisella kelmulla suojattuja suuria kaapelikeloja tehdashallissa"
-    },
     "heroBadges": [
       "Mittatilaustyönä",
       "Toimitus 2–3 viikossa",
@@ -315,26 +322,26 @@
           "q": "Voiko kelmuttaa muutakin kuin veneitä?",
           "a": "Kyllä. Kelmutamme myös autoja, teollisuuden koneita ja laitteita, rakennuksia sekä erikoiskohteita, joko mittojen mukaan tehdyllä suojalla tai paikan päällä."
         },
-      {
-        "q": "Voiko kutistepussin asentaa itse?",
-        "a": "Voi. Pussi nostetaan veneen päälle ja kiristetään kuumailmapuhaltimella tai kaasupolttimella. Esimerkiksi Axopar 28:n asennus vie kahdelta henkilöltä noin 45 minuuttia. Jos välineitä tai kokemusta ei ole, tulemme asentamaan paikan päälle."
-      },
-      {
-        "q": "Kumpi on parempi, kutistepussi vai pressu?",
-        "a": "Kutistepussi on tiiviimpi, ei lepata tuulessa eikä tarvitse telinettä. Pressu on uudelleenkäytettävä, mutta tarvitsee tukevan telineen. Lue koko vertailu.",
-        "link": {
-          "text": "koko vertailu",
-          "href": "/kutistepussi-vai-pressu"
+        {
+          "q": "Voiko kutistepussin asentaa itse?",
+          "a": "Voi. Pussi nostetaan veneen päälle ja kiristetään kuumailmapuhaltimella tai kaasupolttimella. Esimerkiksi Axopar 28:n asennus vie kahdelta henkilöltä noin 45 minuuttia. Jos välineitä tai kokemusta ei ole, tulemme asentamaan paikan päälle."
+        },
+        {
+          "q": "Kumpi on parempi, kutistepussi vai pressu?",
+          "a": "Kutistepussi on tiiviimpi, ei lepata tuulessa eikä tarvitse telinettä. Pressu on uudelleenkäytettävä, mutta tarvitsee tukevan telineen. Lue koko vertailu.",
+          "link": {
+            "text": "koko vertailu",
+            "href": "/kutistepussi-vai-pressu"
+          }
+        },
+        {
+          "q": "Voiko kutistepussiin tehdä oviaukon tai vetoketjun?",
+          "a": "Voi. Kutistepussin reunaan voidaan tehdä oviaukko tai vetoketjulla toimiva aukko. Esimerkiksi pitkään säilössä olevan ison veneen kutistepussiin kannattaa tehdä vetoketjullinen aukko, josta pääsee sisälle tekemään huoltotöitä. Myös venepajoihin ja suojatiloihin saa vetoketjulliset oviaukot tai oviaukot ilman vetoketjua."
+        },
+        {
+          "q": "Voiko kutistepussin tilata mittatilaustyönä muuhunkin kuin veneeseen?",
+          "a": "Voi. Valmistamme kutistepusseja ja kutistehuppuja mittojen mukaan mihin tahansa tarkoitukseen, esimerkiksi laboratorio- ja työmaalaitteille, kuljetettaville koneille ja tarvikkeille, kaapelikeloille sekä siirrettäville pienille mökeille. Tanskan Hillerødissä valmistimme sairaalan laboratorioon kutistehupat 71 laitteelle etukäteen."
         }
-      },
-      {
-        "q": "Voiko kutistepussiin tehdä oviaukon tai vetoketjun?",
-        "a": "Voi. Kutistepussin reunaan voidaan tehdä oviaukko tai vetoketjulla toimiva aukko. Esimerkiksi pitkään säilössä olevan ison veneen kutistepussiin kannattaa tehdä vetoketjullinen aukko, josta pääsee sisälle tekemään huoltotöitä. Myös venepajoihin ja suojatiloihin saa vetoketjulliset oviaukot tai oviaukot ilman vetoketjua."
-      },
-      {
-        "q": "Voiko kutistepussin tilata mittatilaustyönä muuhunkin kuin veneeseen?",
-        "a": "Voi. Valmistamme kutistepusseja ja kutistehuppuja mittojen mukaan mihin tahansa tarkoitukseen, esimerkiksi laboratorio- ja työmaalaitteille, kuljetettaville koneille ja tarvikkeille, kaapelikeloille sekä siirrettäville pienille mökeille. Tanskan Hillerødissä valmistimme sairaalan laboratorioon kutistehupat 71 laitteelle etukäteen."
-      }
       ]
     },
     "contact": {
@@ -498,23 +505,38 @@
       {
         "title": "Veneiden kelmutus",
         "desc": "Suoja talvisäilytykseen, kuljetuksiin ja varastointiin. Tiivis, kestävä ja siisti lopputulos.",
-        "bullets": ["Säänkestävä suojaus", "Ulko- ja sisäsäilytykseen", "Paikan päällä kelmutus"]
+        "bullets": [
+          "Säänkestävä suojaus",
+          "Ulko- ja sisäsäilytykseen",
+          "Paikan päällä kelmutus"
+        ]
       },
       {
         "title": "Teollisuuskelmutus",
         "cta": "Tutustu palveluun",
         "desc": "Suojaukset koneille, laitteille ja muille projekteille. Teemme suojat mittojen mukaan tai tulemme paikan päälle kelmuttamaan. Suojaus on siisti, tiivis ja pitää laitteet sekä koneet turvassa säilytyksen ja kuljetuksen ajan.",
-        "bullets": ["Kuljetussuojaukset", "Varastointisuojaus", "Pakkaus"]
+        "bullets": [
+          "Kuljetussuojaukset",
+          "Varastointisuojaus",
+          "Pakkaus"
+        ]
       },
       {
         "title": "Autojen kelmutus",
         "desc": "Vahva ja tiivis suoja kuljetukseen, varastointiin ja kausisäilytykseen. Auttaa pitämään pinnat siistinä ja suojassa pieniltä kolhuilta sekä likaantumiselta.",
-        "bullets": ["Kuljetussuoja", "Varastointi & kausisäilytys", "Suojaa likaantumiselta ja naarmuilta"]
+        "bullets": [
+          "Kuljetussuoja",
+          "Varastointi & kausisäilytys",
+          "Suojaa likaantumiselta ja naarmuilta"
+        ]
       },
       {
         "title": "Laitamme kelmuun",
         "desc": "Erikoiskohteet ja poikkeavat muodot onnistuvat. Kerro mitä pitää suojata, niin tehdään ratkaisu.",
-        "bullets": ["Erikoismitat", "Erikoiskohteet"]
+        "bullets": [
+          "Erikoismitat",
+          "Erikoiskohteet"
+        ]
       }
     ],
     "boatService": {
@@ -572,7 +594,6 @@
       "submit": "Lähetä tarjouspyyntö"
     }
   },
-
   "meista": {
     "meta": {
       "title": "Meistä – ShrinkPro Finland Oy | Kelmutus.fi",
@@ -620,8 +641,6 @@
       "submit": "Lähetä tarjouspyyntö"
     }
   },
-
-
   "tyomme": {
     "meta": {
       "title": "Työmme – kelmutetut veneet, autot ja koneet | Kelmutus.fi",
@@ -712,8 +731,6 @@
       "linkText": "Referenssi: sairaalan laboratorio Tanskassa"
     }
   },
-
-
   "talvisailytys": {
     "meta": {
       "title": "Veneen talvisäilytys: ohjeet ja suojaus | Kelmutus.fi",
@@ -886,8 +903,6 @@
       }
     }
   },
-
-
   "kutistepussiVaiPressu": {
     "meta": {
       "title": "Kutistepussi vai pressu veneelle? | Kelmutus.fi",
@@ -1023,6 +1038,22 @@
           }
         }
       ]
+    },
+    "heroImageAlt": "Valkoiseksi kelmutettu talvikatos veneen ympärillä syksyisellä venesäilytysalueella",
+    "heroBadges": [
+      "Talvisäilytys",
+      "Katettu työtila",
+      "Rakennetaan paikan päälle"
+    ],
+    "heroSecondary": "Miten katos tehdään",
+    "sketchAlt": "3D-piirros kelmukatoksesta mittoineen: pituus 12,40 m, leveys 4,13 m ja korkeus 5,06 m",
+    "bigAlt": "Iso kelmutettu katos illalla, kyljessä Kelmutus.fi-teksti ja tikkaat",
+    "galleryTitle": "Kuvia katoksista",
+    "openings": {
+      "kicker": "Oviaukot ja vetoketjut",
+      "title": "Sisälle pääsee suojaa purkamatta",
+      "body": "Katokseen tai kutistepussiin voidaan tehdä oviaukko tai vetoketjulla avautuva aukko. Näin sisälle pääsee tekemään huolto- ja korjaustöitä suojaa purkamatta – ja aukon saa suljettua taas tiiviiksi.",
+      "imageAlt": "Veneen kutistepussiin tehty vetoketjullinen oviaukko auki"
     }
   },
   "teollisuuskelmutus": {
@@ -1060,6 +1091,74 @@
     "cta": {
       "body": "Kerro kohteesta ja aikataulusta, niin lasketaan tarjous.",
       "button": "Pyydä tarjous"
+    },
+    "heroImageAlt": "Lähikuva kutistekalvolla suojatuista laitteista ja linjastoista",
+    "heroCta": "Pyydä tarjous",
+    "heroSecondary": "Katso referenssi",
+    "heroBadges": [
+      "Mittojen mukaan",
+      "Paikan päällä",
+      "Suomi ja Eurooppa"
+    ],
+    "measure": {
+      "kicker": "Mitoitus",
+      "title": "Suoja tehdään kohteen mittojen mukaan",
+      "lead": "Jokainen teollisuuskohde on erilainen, joten suoja suunnitellaan aina kohteen mittojen mukaan. Kun mitat ovat tiedossa etukäteen, kutistehupat ja -pussit voidaan valmistaa valmiiksi, ja asennus paikan päällä on nopea.",
+      "steps": [
+        {
+          "title": "Mitat ja kuvat",
+          "body": "Lähetä kohteen mitat (pituus, leveys ja korkeus), piirustukset tai kuvia. Tarvittaessa mitoitamme kohteen yhdessä kanssasi tai paikan päällä."
+        },
+        {
+          "title": "Suunnittelu",
+          "body": "Päätämme yhdessä, kelmutetaanko kohde paikan päällä vai tehdäänkö sille valmiiksi mitoitettu kutistehuppu. Suojaan voidaan lisätä oviaukko, vetoketju, tuuletusventtiilit tai tarkistusikkuna."
+        },
+        {
+          "title": "Valmistus",
+          "body": "Valmiiksi mitoitetut kutistehupat ja -pussit valmistuvat 2–3 viikossa. Paikan päälle kelmuttamaan pääsemme tarvittaessa jopa päivässä."
+        },
+        {
+          "title": "Asennus",
+          "body": "Suoja asetetaan kohteen päälle ja kutistetaan lämmöllä tiiviiksi – yksittäisestä koneesta kokonaiseen linjastoon."
+        }
+      ],
+      "checklistTitle": "Tarjousta varten tarvitsemme",
+      "material": "Materiaali: UV-stabiloitu polyeteeni (PE/LDPE), tyypillisesti 150–200 µm."
+    },
+    "labImageAlt": "Kutistehupuilla suojattuja laitteita ja tarvikelaatikoita",
+    "checklist": [
+      "Kohteen pituus, leveys ja korkeus",
+      "Kohteiden määrä",
+      "Sijainti ja aikataulu"
+    ],
+    "photosNote": "Kuvat kohteesta helpottavat, mutta eivät ole pakollisia – mitat riittävät alkuun, ja katsotaan loput yhdessä.",
+    "reference": {
+      "eyebrow": "Referenssi",
+      "title": "71 laitetta suojaan Tanskassa",
+      "body": "Valmistimme kaikille 71 laitteelle omat kutistehupat jo etukäteen, kuljetimme ne Tanskaan ja asensimme ne paikan päällä. Huolellisen suunnittelun ansiosta työ valmistui vuorokauden etuajassa.",
+      "highlight": "laitetta kutistehuppuihin – vuorokauden etuajassa",
+      "link": "Katso referenssi"
+    },
+    "faq": {
+      "title": "Usein kysyttyä",
+      "items": [
+        {
+          "q": "Minne teollisuuskelmutus voidaan tehdä?",
+          "a": "Kelmutamme kohteen siellä, missä se on: tehtaalla, työmaalla, satamassa tai varastossa. Pääalueemme ovat Turku–Kokkola-väli ja pääkaupunkiseutu, mutta tulemme tarvittaessa muuallekin Suomeen ja Eurooppaan."
+        },
+        {
+          "q": "Kestääkö kelmu pakkasta ja huonoa säätä?",
+          "a": "Kestää. Lämmöllä tiiviiksi kutistettu kalvo kestää pakkasen, sateen, lumen ja tuulen, joten kohde pysyy suojassa myös ulkona."
+        },
+        {
+          "q": "Mitä kaikkea voi kelmuttaa, ja miten hinta määräytyy?",
+          "a": "Kohde voi olla oikeastaan mikä tahansa: koneet, laitteet, rakenteet tai kokonaiset tilat. Ota yhteyttä, niin katsotaan asia yhdessä. Hinta riippuu kohteen koosta ja määrästä, ja useammalle kohteelle lasketaan hinta erikseen.",
+          "link": {
+            "text": "Ota yhteyttä",
+            "href": "/#yhteys"
+          }
+        }
+      ]
     }
   },
   "tietosuoja": {
@@ -1211,12 +1310,3 @@
     "error": "Lähetys epäonnistui. Yritä uudelleen tai lähetä viesti osoitteeseen jari@kelmutus.fi."
   }
 }
-
-
-
-
-
-
-
-
-

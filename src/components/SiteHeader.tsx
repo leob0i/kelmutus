@@ -5,6 +5,7 @@ import NextLink from "next/link";
 import {useLocale, useTranslations} from "next-intl";
 import {Link, getPathname, usePathname} from "@/i18n/navigation";
 import type {Locale} from "@/i18n/routing";
+import {WhatsAppIcon} from "@/components/WhatsAppIcon";
 
 type NavLink = {key: string; href: string};
 type NavItem = NavLink & {children?: NavLink[]};
@@ -17,10 +18,10 @@ const navItems: NavItem[] = [
     key: "palvelut",
     href: "/palvelut",
     children: [
-      {key: "huollot", href: "/veneenhuollot"},
       {key: "teollisuuskelmutus", href: "/teollisuuskelmutus"},
       {key: "venepaja", href: "/veneen-talvikatos"},
       {key: "paikanPaalla", href: "/palvelut#hinnat"},
+      {key: "huollot", href: "/veneenhuollot"},
       {key: "kaikkiPalvelut", href: "/palvelut"}
     ]
   },
@@ -77,6 +78,16 @@ export function SiteHeader() {
       document.removeEventListener("mousedown", onMouseDown);
     };
   }, [dropdown]);
+
+  // Mobiilivalikon ollessa auki sivun taustaa ei voi vierittää
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -246,114 +257,144 @@ const langLinkClass = (l: string) =>
             )}
           </button>
 
-          {/* MOBILE DROPDOWN */}
+          {/* MOBILE: taustan himmennys valikon ollessa auki */}
+          <div
+            aria-hidden="true"
+            className={[
+              "lg:hidden fixed inset-0 -z-10 bg-slate-950/55 backdrop-blur-sm transition-opacity duration-300",
+              open ? "opacity-100" : "pointer-events-none opacity-0"
+            ].join(" ")}
+          />
+
+          {/* MOBILE DROPDOWN: leveä paneeli heti yläpalkin alla */}
           <div
             id="mobile-nav"
             ref={panelRef}
             className={[
-              "lg:hidden absolute right-4 top-full mt-2 w-[min(88vw,300px)]",
-              "rounded-xl border border-white/20 bg-black/55 backdrop-blur-md shadow-xl",
+              "lg:hidden absolute inset-x-3 top-full mt-2",
+              "rounded-3xl border border-white/10 bg-slate-950/95 backdrop-blur-xl shadow-2xl shadow-black/50",
               "transition-[max-height,opacity,transform] duration-300 ease-out",
-open
-  ? "max-h-[calc(100dvh-5rem)] overflow-y-auto opacity-100 translate-y-0 pointer-events-auto"
-  : "max-h-0 overflow-hidden opacity-0 -translate-y-2 pointer-events-none"
-
+              open
+                ? "max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain opacity-100 translate-y-0 pointer-events-auto"
+                : "max-h-0 overflow-hidden opacity-0 -translate-y-2 pointer-events-none"
             ].join(" ")}
           >
-            <ul className="p-2 font-serif text-[16px] text-white/95">
-              {/* MOBILE: kielenvaihdin */}
-<li className="mt-1 px-2 pb-2">
-  <div className="flex items-center justify-end">
-    <div className="inline-flex items-center rounded-full border border-white/25 bg-black/20 p-0.5">
-      <NextLink
-        href={langHref("fi")}
-        className={langLinkClass("fi")}
-        aria-current={locale === "fi" ? "page" : undefined}
-        onClick={() => setOpen(false)}
-      >
-        <span aria-hidden="true" className="inline-flex items-center">
-          <svg viewBox="0 0 18 12" className="h-[10px] w-auto block" xmlns="http://www.w3.org/2000/svg">
-            <rect width="18" height="12" fill="#ffffff" />
-            <rect x="5" width="3" height="12" fill="#003580" />
-            <rect y="4.5" width="18" height="3" fill="#003580" />
-          </svg>
-        </span>
-        <span>FI</span>
-      </NextLink>
-
-      <NextLink
-        href={langHref("en")}
-        className={langLinkClass("en")}
-        aria-current={locale === "en" ? "page" : undefined}
-        onClick={() => setOpen(false)}
-      >
-        <span aria-hidden="true" className="inline-flex items-center">
-          <svg viewBox="0 0 60 30" className="h-[10px] w-auto block" xmlns="http://www.w3.org/2000/svg">
-            <rect width="60" height="30" fill="#012169" />
-            <path d="M0 0 L60 30 M60 0 L0 30" stroke="#ffffff" strokeWidth="6" strokeLinecap="square" />
-            <path d="M0 0 L60 30 M60 0 L0 30" stroke="#C8102E" strokeWidth="4" strokeLinecap="square" />
-            <path d="M30 0 v30 M0 15 h60" stroke="#ffffff" strokeWidth="10" strokeLinecap="square" />
-            <path d="M30 0 v30 M0 15 h60" stroke="#C8102E" strokeWidth="6" strokeLinecap="square" />
-          </svg>
-        </span>
-        <span>EN</span>
-      </NextLink>
-    </div>
-  </div>
-</li>
-
-              {navItems.map((i) => (
-                <li key={i.key}>
-                  {i.children ? (
-                    <>
-                      <button
-                        type="button"
-                        className="flex w-full cursor-pointer items-center justify-between rounded-lg px-4 py-3 text-left hover:bg-white/10 hover:text-white transition"
-                        aria-expanded={mobileSub === i.key}
-                        aria-controls={`mobile-menu-${i.key}`}
-                        onClick={() => setMobileSub((m) => (m === i.key ? null : i.key))}
-                      >
-                        {t(i.key)}
-                        <Chevron open={mobileSub === i.key} />
-                      </button>
-                      {/* Linkit ovat HTML:ssä myös suljettuna (hakukoneet), näkyvissä kun lista avataan */}
-                      <ul id={`mobile-menu-${i.key}`} className={mobileSub === i.key ? "-mt-1 mb-1" : "hidden"}>
-                        {i.children.map((c) => (
-                          <li key={c.key}>
-                            <Link
-                              href={c.href}
-                              className="block rounded-lg py-2 pl-8 pr-4 text-[15px] text-white/80 hover:bg-white/10 hover:text-white transition"
-                              onClick={() => setOpen(false)}
-                            >
-                              {t(c.key)}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  ) : (
-                    <Link
-                      href={i.href}
-                      className="block rounded-lg px-4 py-3 hover:bg-white/10 hover:text-white transition"
+            <div className="p-3">
+              {/* Yläosa: otsikko + kielenvaihdin */}
+              <div className="flex items-center justify-between px-3 pb-3 pt-2">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-white/45">
+                  {t("menuTitle")}
+                </span>
+                <div className="inline-flex items-center rounded-full border border-white/25 bg-black/20 p-0.5">
+                  {(["fi", "en"] as const).map((l) => (
+                    <NextLink
+                      key={l}
+                      href={langHref(l)}
+                      className={langLinkClass(l)}
+                      aria-current={locale === l ? "page" : undefined}
                       onClick={() => setOpen(false)}
                     >
-                      {t(i.key)}
-                    </Link>
-                  )}
-                </li>
-              ))}
+                      <span aria-hidden="true" className="inline-flex items-center">
+                        {l === "fi" ? (
+                          <svg viewBox="0 0 18 12" className="h-[10px] w-auto block" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="18" height="12" fill="#ffffff" />
+                            <rect x="5" width="3" height="12" fill="#003580" />
+                            <rect y="4.5" width="18" height="3" fill="#003580" />
+                          </svg>
+                        ) : (
+                          <svg viewBox="0 0 60 30" className="h-[10px] w-auto block" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="60" height="30" fill="#012169" />
+                            <path d="M0 0 L60 30 M60 0 L0 30" stroke="#ffffff" strokeWidth="6" strokeLinecap="square" />
+                            <path d="M0 0 L60 30 M60 0 L0 30" stroke="#C8102E" strokeWidth="4" strokeLinecap="square" />
+                            <path d="M30 0 v30 M0 15 h60" stroke="#ffffff" strokeWidth="10" strokeLinecap="square" />
+                            <path d="M30 0 v30 M0 15 h60" stroke="#C8102E" strokeWidth="6" strokeLinecap="square" />
+                          </svg>
+                        )}
+                      </span>
+                      <span>{l.toUpperCase()}</span>
+                    </NextLink>
+                  ))}
+                </div>
+              </div>
 
-              <li className="mt-1">
+              <ul className="divide-y divide-white/10 border-y border-white/10 font-serif text-[21px] text-white">
+                {navItems.map((i) => {
+                  const active = !i.children && pathname === i.href;
+                  return (
+                    <li key={i.key}>
+                      {i.children ? (
+                        <>
+                          <button
+                            type="button"
+                            className="flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-4 text-left transition hover:bg-white/5 active:bg-white/10"
+                            aria-expanded={mobileSub === i.key}
+                            aria-controls={`mobile-menu-${i.key}`}
+                            onClick={() => setMobileSub((m) => (m === i.key ? null : i.key))}
+                          >
+                            {t(i.key)}
+                            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
+                              <Chevron open={mobileSub === i.key} className="opacity-90" />
+                            </span>
+                          </button>
+                          {/* Linkit ovat HTML:ssä myös suljettuna (hakukoneet), näkyvissä kun lista avataan */}
+                          <ul
+                            id={`mobile-menu-${i.key}`}
+                            className={mobileSub === i.key ? "mb-3 space-y-0.5 rounded-2xl bg-white/[0.04] p-1.5" : "hidden"}
+                          >
+                            {i.children.map((c) => (
+                              <li key={c.key}>
+                                <Link
+                                  href={c.href}
+                                  className="flex items-center justify-between rounded-xl px-4 py-3 font-sans text-[16px] text-white/85 transition hover:bg-white/10 hover:text-white active:bg-white/10"
+                                  onClick={() => setOpen(false)}
+                                >
+                                  {t(c.key)}
+                                  <span aria-hidden="true" className="text-[#f08a00]">→</span>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </>
+                      ) : (
+                        <Link
+                          href={i.href}
+                          className={[
+                            "flex items-center justify-between rounded-xl px-3 py-4 transition hover:bg-white/5 active:bg-white/10",
+                            active ? "text-[#f08a00]" : ""
+                          ].join(" ")}
+                          aria-current={active ? "page" : undefined}
+                          onClick={() => setOpen(false)}
+                        >
+                          {t(i.key)}
+                          <span aria-hidden="true" className="text-[18px] text-white/40">→</span>
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+
+              {/* Toimintonapit */}
+              <div className="grid gap-2 pt-3">
                 <Link
                   href="/#yhteys"
-                  className="block rounded-lg px-4 py-3 font-semibold text-white bg-[#f08a00] hover:bg-[#e27f00] transition"
+                  className="flex items-center justify-center rounded-2xl bg-[#f08a00] px-4 py-4 text-[17px] font-semibold text-white shadow-lg shadow-black/30 transition hover:bg-[#e27f00]"
                   onClick={() => setOpen(false)}
                 >
                   {t("cta")}
                 </Link>
-              </li>
-
-            </ul>
+                <a
+                  href="https://wa.me/358400283123"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2.5 rounded-2xl bg-[#25D366] px-4 py-4 text-[17px] font-semibold text-white transition hover:bg-[#1EBE5D]"
+                  onClick={() => setOpen(false)}
+                >
+                  <WhatsAppIcon className="h-6 w-6" />
+                  WhatsApp
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>

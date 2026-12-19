@@ -13,7 +13,9 @@
     "home": "Home",
     "homeAria": "Kelmutus home",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "whatsappAria": "Send a message on WhatsApp",
+    "menuTitle": "Menu"
   },
   "footer": {
     "companyName": "ShrinkPro Finland Oy",
@@ -140,6 +142,15 @@
       "messagePlaceholder": "Describe the item (boat/industrial object, what?), dimensions, schedule and any additional wishes.",
       "consent": "By submitting the form, you agree that we may contact you.",
       "submit": "Send quote request"
+    },
+    "intro": {
+      "kicker": "Shrink wrap covers and shrink wrapping",
+      "title": "We protect much more than boats",
+      "body": "We make made-to-measure shrink wrap bags and covers for any item, and shrink wrap on site when needed. Besides boats, we protect machinery, equipment, shipments, buildings and entire spaces from rain, dust and knocks.",
+      "points": [
+        "Turku–Kokkola and Helsinki region",
+        "Elsewhere in Europe too"
+      ]
     }
   },
   "kutistepussit": {
@@ -170,17 +181,13 @@
     },
     "durable": {
       "title": "Smart solution",
-      "body": "We offer high-quality, durable shrink wrap covers. With our service you can protect valuable equipment from weather and transport damage. Reliable and fast deliveries ensure high customer satisfaction."
+      "body": "We offer high-quality, durable shrink wrap covers. With our service you can protect valuable equipment from weather and transport damage. Reliable and fast deliveries ensure high customer satisfaction.",
+      "imageAlt": "Boat protected with a tight white shrink wrap cover in winter storage by the shore"
     },
     "priceExamplePrefix": "e.g.",
     "askBiggerBoats": "Ask also about larger boats and group pricing for multiple boats!",
     "winterStorageAria": "Open winter storage instructions for boats",
     "winterStorageBtn": "Winter storage instructions for boats",
-    "cableReels": {
-      "title": "Cable reels to France",
-      "body": "These cable reels also made it safely and well protected all the way to France. We make custom-sized covers for many different purposes – ask us for more!",
-      "imageAlt": "Large cable reels protected with white shrink wrap in a factory hall"
-    },
     "heroBadges": [
       "Made to measure",
       "Delivery in 2–3 weeks",
@@ -315,26 +322,26 @@
           "q": "Can you shrink wrap things other than boats?",
           "a": "Yes. We also shrink wrap cars, industrial machinery and equipment, buildings and special items, either with a made-to-measure cover or on site."
         },
-      {
-        "q": "Can I install a shrink wrap cover myself?",
-        "a": "Yes. The cover is lifted over the boat and shrunk with a heat gun or gas burner. For example, installing a cover on an Axopar 28 takes two people about 45 minutes. If you don't have the tools or experience, we can come and install it on site."
-      },
-      {
-        "q": "Which is better, a shrink wrap cover or a tarp?",
-        "a": "A shrink wrap cover is tighter, doesn't flap in the wind and needs no frame. A tarp is reusable but needs a sturdy frame. Read the full comparison.",
-        "link": {
-          "text": "full comparison",
-          "href": "/kutistepussi-vai-pressu"
+        {
+          "q": "Can I install a shrink wrap cover myself?",
+          "a": "Yes. The cover is lifted over the boat and shrunk with a heat gun or gas burner. For example, installing a cover on an Axopar 28 takes two people about 45 minutes. If you don't have the tools or experience, we can come and install it on site."
+        },
+        {
+          "q": "Which is better, a shrink wrap cover or a tarp?",
+          "a": "A shrink wrap cover is tighter, doesn't flap in the wind and needs no frame. A tarp is reusable but needs a sturdy frame. Read the full comparison.",
+          "link": {
+            "text": "full comparison",
+            "href": "/kutistepussi-vai-pressu"
+          }
+        },
+        {
+          "q": "Can a shrink wrap cover have a door opening or a zipper?",
+          "a": "Yes. A door opening or a zippered opening can be made in the side of a shrink wrap cover. For a large boat stored for a long time, a zippered opening is a good idea so you can get inside for maintenance. Boat sheds and shelters can also have zippered door openings or door openings without a zipper."
+        },
+        {
+          "q": "Can I order a custom shrink wrap cover for something other than a boat?",
+          "a": "Yes. We make custom-sized shrink wrap covers and hoods for any purpose, for example laboratory and site equipment, machines and supplies in transit, cable reels and relocatable small cabins. In Hillerød, Denmark, we made shrink hoods in advance for 71 devices in a hospital laboratory."
         }
-      },
-      {
-        "q": "Can a shrink wrap cover have a door opening or a zipper?",
-        "a": "Yes. A door opening or a zippered opening can be made in the side of a shrink wrap cover. For a large boat stored for a long time, a zippered opening is a good idea so you can get inside for maintenance. Boat sheds and shelters can also have zippered door openings or door openings without a zipper."
-      },
-      {
-        "q": "Can I order a custom shrink wrap cover for something other than a boat?",
-        "a": "Yes. We make custom-sized shrink wrap covers and hoods for any purpose, for example laboratory and site equipment, machines and supplies in transit, cable reels and relocatable small cabins. In Hillerød, Denmark, we made shrink hoods in advance for 71 devices in a hospital laboratory."
-      }
       ]
     },
     "contact": {
@@ -508,7 +515,11 @@
         "title": "Industrial shrink wrapping",
         "cta": "Explore the service",
         "desc": "Protection for machines, equipment and other projects. We provide custom-sized shrink wrap or come on site to wrap. The wrap is neat and tight, keeping equipment and machines safe during storage and transport.",
-        "bullets": ["Transport protection", "Storage protection", "Packaging"]
+        "bullets": [
+          "Transport protection",
+          "Storage protection",
+          "Packaging"
+        ]
       },
       {
         "title": "Car shrink wrapping",
@@ -522,7 +533,10 @@
       {
         "title": "We wrap it",
         "desc": "Special items and unusual shapes are no problem – tell us what needs protection and we’ll build the right solution.",
-        "bullets": ["Custom measurements", "Special items"]
+        "bullets": [
+          "Custom measurements",
+          "Special items"
+        ]
       }
     ],
     "boatService": {
@@ -580,8 +594,6 @@
       "submit": "Send a request for quote"
     }
   },
-
-  
   "meista": {
     "meta": {
       "title": "About us – ShrinkPro Finland Oy | Kelmutus.fi",
@@ -629,8 +641,6 @@
       "submit": "Send a request for quote"
     }
   },
-
-
   "tyomme": {
     "meta": {
       "title": "Our work – shrink-wrapped boats, cars and more | Kelmutus.fi",
@@ -721,8 +731,6 @@
       "linkText": "Case study: hospital laboratory in Denmark"
     }
   },
-
-
   "talvisailytys": {
     "meta": {
       "title": "Boat winter storage: guide and protection | Kelmutus.fi",
@@ -895,8 +903,6 @@
       }
     }
   },
-
-
   "kutistepussiVaiPressu": {
     "meta": {
       "title": "Shrink wrap cover or tarp for a boat? | Kelmutus.fi",
@@ -1032,6 +1038,22 @@
           }
         }
       ]
+    },
+    "heroImageAlt": "White shrink-wrapped winter shelter around a boat in an autumn boat storage yard",
+    "heroBadges": [
+      "Winter storage",
+      "Covered workspace",
+      "Built on site"
+    ],
+    "heroSecondary": "How the shelter is built",
+    "sketchAlt": "3D drawing of a shrink wrap shelter with dimensions: length 12.40 m, width 4.13 m and height 5.06 m",
+    "bigAlt": "Large shrink-wrapped shelter in the evening, with Kelmutus.fi lettering and ladders on its side",
+    "galleryTitle": "Photos of shelters",
+    "openings": {
+      "kicker": "Door openings and zips",
+      "title": "Get inside without removing the cover",
+      "body": "A door opening or a zip opening can be built into the shelter or shrink wrap cover. That way you can get inside for maintenance and repairs without removing the cover – and the opening closes tight again.",
+      "imageAlt": "Zip door opening built into a boat's shrink wrap cover, opened"
     }
   },
   "teollisuuskelmutus": {
@@ -1069,6 +1091,74 @@
     "cta": {
       "body": "Tell us about the item and your schedule, and we'll calculate a quote.",
       "button": "Request a quote"
+    },
+    "heroImageAlt": "Close-up of equipment and benches protected with shrink film",
+    "heroCta": "Request a quote",
+    "heroSecondary": "See the case study",
+    "heroBadges": [
+      "Made to measure",
+      "On site",
+      "Finland and Europe"
+    ],
+    "measure": {
+      "kicker": "Measurements",
+      "title": "Protection made to the item's measurements",
+      "lead": "Every industrial job is different, so the protection is always designed to the item's measurements. When the dimensions are known in advance, shrink covers and bags can be made ready beforehand, and installation on site is fast.",
+      "steps": [
+        {
+          "title": "Measurements and photos",
+          "body": "Send us the item's dimensions (length, width and height), drawings or photos. If needed, we take the measurements together with you or on site."
+        },
+        {
+          "title": "Planning",
+          "body": "Together we decide whether the item is shrink wrapped on site or gets a pre-measured shrink cover. A door opening, zip, vents or an inspection window can be added."
+        },
+        {
+          "title": "Manufacturing",
+          "body": "Pre-measured shrink covers and bags are ready in 2–3 weeks. When needed, we can come to shrink wrap on site in as little as a day."
+        },
+        {
+          "title": "Installation",
+          "body": "The cover is placed over the item and heat-shrunk tight – from a single machine to an entire laboratory line."
+        }
+      ],
+      "checklistTitle": "For a quote we need",
+      "material": "Material: UV-stabilised polyethylene (PE/LDPE), typically 150–200 µm."
+    },
+    "labImageAlt": "Equipment and supply boxes protected with shrink covers",
+    "checklist": [
+      "The item's length, width and height",
+      "Number of items",
+      "Location and schedule"
+    ],
+    "photosNote": "Photos of the item help but aren't required – the measurements are enough to start, and we'll go through the rest together.",
+    "reference": {
+      "eyebrow": "Case study",
+      "title": "71 instruments protected in Denmark",
+      "body": "We made individual shrink covers for all 71 instruments in advance, transported them to Denmark and installed them on site. Thanks to careful planning, the job was finished a full day ahead of schedule.",
+      "highlight": "instruments in shrink covers – a day ahead of schedule",
+      "link": "See the case study"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "Where can industrial shrink wrapping be done?",
+          "a": "We shrink wrap the item where it is: at the factory, on the construction site, in the port or in the warehouse. Our main areas are the Turku–Kokkola coast and the Helsinki Capital Region, but we also come elsewhere in Finland and Europe when needed."
+        },
+        {
+          "q": "Does the shrink wrap withstand frost and bad weather?",
+          "a": "Yes. Heat-shrunk film withstands frost, rain, snow and wind, so the item stays protected outdoors too."
+        },
+        {
+          "q": "What can be shrink wrapped, and how is the price set?",
+          "a": "The item can be almost anything: machinery, equipment, structures or entire spaces. Get in touch and we'll look at it together. The price depends on the size and number of items, and for multiple items we calculate the price separately.",
+          "link": {
+            "text": "Get in touch",
+            "href": "/#yhteys"
+          }
+        }
+      ]
     }
   },
   "tietosuoja": {
@@ -1220,9 +1310,3 @@
     "error": "Sending failed. Please try again or email us at jari@kelmutus.fi."
   }
 }
-
-
-
-
-
-

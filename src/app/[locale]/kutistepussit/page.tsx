@@ -343,10 +343,10 @@ export default async function KutistepussitPage({
           <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:items-center md:gap-16">
             <div className="relative overflow-hidden rounded-3xl bg-gray-200 shadow-xl ring-1 ring-black/5">
               <Image
-                src="/gallery/targa23.1.jpg"
-                alt="Targa 23.1"
-                width={1200}
-                height={630}
+                src="/gallery/veneparkissa2.jpg"
+                alt={t("durable.imageAlt")}
+                width={2600}
+                height={1171}
                 sizes={halfColumnSizes}
                 className="h-auto w-full object-cover"
               />
@@ -369,28 +369,6 @@ export default async function KutistepussitPage({
               </div>
 
               <p className="mt-6 font-serif text-lg leading-relaxed text-black/85">{t("askBiggerBoats")}</p>
-            </div>
-          </div>
-        </section>
-
-        {/* ============ KAAPELIKELAT ============ */}
-        <section className="mx-auto max-w-6xl px-6 pb-20 md:pb-28">
-          <div className="grid grid-cols-1 gap-12 overflow-hidden rounded-3xl bg-gray-50 ring-1 ring-black/5 md:grid-cols-2 md:items-center md:gap-0">
-            <div className="p-8 md:p-12">
-              <h2 className="font-serif text-4xl leading-tight md:text-5xl">{t("cableReels.title")}</h2>
-              <p className="mt-6 max-w-xl font-serif text-lg leading-relaxed text-black/85">
-                {t("cableReels.body")}
-              </p>
-            </div>
-
-            <div className="relative h-full min-h-[260px] w-full bg-gray-200">
-              <Image
-                src="/gallery/kelmutus.kelmut1.jpeg"
-                alt={t("cableReels.imageAlt")}
-                fill
-                sizes={halfColumnSizes}
-                className="object-cover"
-              />
             </div>
           </div>
         </section>
